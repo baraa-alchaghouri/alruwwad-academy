@@ -1,0 +1,104 @@
+.teacher-button {
+    margin-bottom: 10px;
+}
+
+.student {
+    padding: 10px 20px;
+    border-radius: 10px;
+}
+
+.button:hover {
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+#welcome {
+    display: inline !important;
+    font-weight: bold;
+    color: #183b6b;
+}
+
+#student-details {
+    margin-top: 20px;
+}
+
+#hw-list, #questions-hw-container {
+    border: 1px solid #dce8f5;
+    background-color: #f7faff;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 20px;
+}
+
+.hw-list-title {
+    font-weight: bold;
+    color: #168ce8;
+    margin-bottom: 20px;
+}
+
+.hw-item {
+    list-style-type: none;
+}
+
+.hw-and-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid #dce8f5;
+    border-radius: 10px;
+    padding: 10px 10px;
+    margin-bottom: 20px;
+}
+
+.disabled-hw-btn {
+    background-color: #dce8f5;
+    color: #136666;
+    font-weight: bold;
+}
+
+.disabled-hw-btn:hover {
+    cursor: not-allowed;
+    border-radius: 10px;
+}
+
+#feedback-modal.hidden {
+    display: none;
+}
+
+#feedback-modal {
+    position: fixed;
+    top: 0%;
+    left: 0%;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1000;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+#feedback-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2000;
+    background-color: #f7faff;
+    width: 70vw;
+    height: 40vh;
+    text-align: center;
+    border: 2px solid #dce8f5;
+    padding: 20px 10px;
+    border-radius: 10px;
+}
+
+.close-feedback {
+    cursor: pointer;
+    font-size: 2rem;
+    position: absolute;
+    top: 30%;
+    right: calc(15% + 10px);
+    z-index: 3000;
+}
+
+#view-feedback {
+    float: left;
+}
