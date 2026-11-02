@@ -204,11 +204,19 @@ async function loadDashboard (user, year, id) {
     }
 
     sortedQuestions.forEach(question => {
-      if (year["questionsHw"][question][0] === "text" || year["questionsHw"][question][0] === "file") {
+      if (year["questionsHw"][question][0] === "text") {
         questionsHwContainer.insertAdjacentHTML("beforeend", `
           <legend for="${question}">${question}</legend>
           <br>
-          <div class="col-sm-8"><input type="${year["questionsHw"][question][0]}" id="${question}" class="form-control question" placeholder="Type answer..."></div>
+          <div class="col-sm-8"><input type="text" id="${question}" class="form-control question" placeholder="Type answer..."></div>
+          <br>
+          <br>
+          `) 
+        } else if (year["questionsHw"][question][0] === "file") {
+        questionsHwContainer.insertAdjacentHTML("beforeend", `
+          <legend for="${question}">${question}</legend>
+          <br>
+          <div class="col-sm-8"><input type="file" id="${question}" class="form-control question" multiple></div>
           <br>
           <br>
           `)
