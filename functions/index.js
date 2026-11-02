@@ -8,8 +8,6 @@
  */
 
 const {setGlobalOptions} = require("firebase-functions");
-const {onRequest} = require("firebase-functions/https");
-const logger = require("firebase-functions/logger");
 
 // For cost control, you can set the maximum number of containers that can be
 // running at the same time. This helps mitigate the impact of unexpected
@@ -21,7 +19,7 @@ const logger = require("firebase-functions/logger");
 // functions should each use functions.runWith({ maxInstances: 10 }) instead.
 // In the v1 API, each function can only serve one request per container, so
 // this will be the maximum concurrent request count.
-setGlobalOptions({ maxInstances: 10 });
+setGlobalOptions({maxInstances: 10});
 
 // Create and deploy your first functions
 // https://firebase.google.com/docs/functions/get-started
@@ -31,53 +29,43 @@ setGlobalOptions({ maxInstances: 10 });
 //   response.send("Hello from Firebase!");
 // });
 
-const { onSchedule } = require("firebase-functions/v2/scheduler");
-const { initializeApp } = require("firebase-admin/app");
-const { getFirestore } = require("firebase-admin/firestore");
+const {onSchedule} = require("firebase-functions/v2/scheduler");
+const {initializeApp} = require("firebase-admin/app");
+const {getFirestore} = require("firebase-admin/firestore");
 
 initializeApp();
 
-async function resetHomework() {
-
-    try {
-    const db = getFirestore();
-
-    const students = await db.collection("Users").get();
-    const years = await db.collection("year-dashboard").get();
-
-
-    const batch = db.batch();
-
-    students.forEach(student => {
-        batch.update(student.ref, {
+exports.resetWeeklyHomework = onSchedule(
+    {
+      schedule: "0 0 * * 0",
+      timeZone: "Europe/London",
+    },
+    async () => {
+      try {
+        const db = getFirestore();
+        const students = await db.collection("Users").get();
+        const years = await db.collection("year-dashboard").get();
+        const batch = db.batch();
+        students.forEach((student) => {
+          batch.update(student.ref, {
             didhomework: {},
             feedback: "",
             feedbackSeen: false,
-            homework: {}
+            homework: {},
+          });
         });
-    });
-
-    years.forEach(year => {
-        batch.update(year.ref, {
+        years.forEach((year) => {
+          batch.update(year.ref, {
             hwFile: "",
             hwList: {},
-            questionsHw: {}
-        })
-    })
-
-    await batch.commit();
-
-
-    console.log("Weekly homework reset completed.");
-    } catch (error) {
+            questionsHw: {},
+          });
+        });
+        await batch.commit();
+        console.log("Weekly homework reset completed.");
+      } catch (error) {
         console.error("Failed", error);
-        throw error
-    } 
-}
-
-
-
-exports.testReset = onRequest(async (req, res) => {
-    await resetHomework();
-    res.send("Reset complete");
-})
+        throw error;
+      }
+    },
+);

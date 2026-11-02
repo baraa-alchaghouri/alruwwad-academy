@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "user-login-ed128"
+  },
+  "targets": {
+    "user-login-ed128": {
+      "hosting": {
+        "main-site": [
+          "alruwwad-academy"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

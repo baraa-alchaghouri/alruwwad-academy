@@ -194,11 +194,14 @@ async function loadDashboard (user, year, id) {
 
   if (sortedQuestions.length > 0) {
 
+    if (year["hwFile"]) {
+
     questionsHwContainer.insertAdjacentHTML("beforeend", `
       <iframe src="${year.hwFile}#page=1&zoom=50&navpanes=0&scrollbar=0" height="700px" frameborder="0"></iframe>
       <br>
       <br>
       `)
+    }
 
     sortedQuestions.forEach(question => {
       if (year["questionsHw"][question][0] === "text" || year["questionsHw"][question][0] === "file") {
